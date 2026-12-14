@@ -102,7 +102,7 @@ namespace landerist_orels.ES
         public string description { get; set; }
 
         [JsonProperty(Order = 11)]
-        public SortedSet<Source> sources { get; set; } = new SortedSet<Source>(new SourceComparer());        
+        public SortedSet<Source> sources { get; set; } = new SortedSet<Source>(new SourceComparer());
 
         [JsonProperty(Order = 12)]
         public string contactName { get; set; }
@@ -320,7 +320,7 @@ namespace landerist_orels.ES
             {
                 return false;
             }
-            var other = (Listing)obj;           
+            var other = (Listing)obj;
             if (other == null)
             {
                 return false;
@@ -337,7 +337,7 @@ namespace landerist_orels.ES
                 (media == other.media || (media != null && other.media != null && media.SetEquals(other.media))) &&
                 (price == other.price || (price != null && other.price != null && price.Equals(other.price))) &&
                 description == other.description &&
-                (sources == other.sources || (sources != null && other.sources!= null && sources.SetEquals(other.sources))) &&             
+                (sources == other.sources || (sources != null && other.sources != null && sources.SetEquals(other.sources))) &&
                 contactName == other.contactName &&
                 contactPhone == other.contactPhone &&
                 contactEmail == other.contactEmail &&
@@ -390,7 +390,7 @@ namespace landerist_orels.ES
             hash ^= media?.GetHashCode() ?? 0;
             hash ^= price?.GetHashCode() ?? 0;
             hash ^= description?.GetHashCode() ?? 0;
-            hash ^= sources?.GetHashCode() ?? 0;            
+            hash ^= sources?.GetHashCode() ?? 0;
             hash ^= contactName?.GetHashCode() ?? 0;
             hash ^= contactPhone?.GetHashCode() ?? 0;
             hash ^= contactEmail?.GetHashCode() ?? 0;
